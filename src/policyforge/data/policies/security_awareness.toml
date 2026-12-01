@@ -1,0 +1,158 @@
+# PolicyForge policy template. Original policy language; control IDs reference framework catalogs.
+schema_version = 1
+id = "security-awareness"
+code = "SA"
+title = "Security Awareness Policy"
+version = "2026.1"
+aliases = ["awareness", "security training", "training", "security awareness training", "sat", "phishing"]
+summary = """
+This policy sets the security and privacy training every person at {{ organization }} receives, how
+often, and how its effectiveness is measured.
+"""
+
+purpose = """
+People are both the first target of attackers and the first line of defense. This policy ensures
+everyone at {{ organization }} understands their security responsibilities, recognizes common
+threats, knows how to report concerns, and receives deeper training where their role requires it.
+"""
+
+scope = """
+This policy applies to all employees, contractors, interns and temporary staff with access to
+{{ organization }} systems or data, from their first day of access until their departure.
+"""
+
+exceptions = """
+Alternative formats or timelines may be approved by the {{ owner }} for accessibility needs, extended
+leave or roles with no system access. Exceptions are recorded with a completion due date.
+"""
+
+enforcement = """
+Persistent failure to complete required training is handled through the performance management and
+disciplinary process. Contractors who do not complete training may have their access suspended.
+"""
+
+related = ["Access Control Policy", "Remote Access Policy", "Incident Response Policy", "Acceptable Use Policy"]
+
+[parameters.onboarding_days]
+default = "30"
+description = "Days after start date within which onboarding training must be completed."
+
+[parameters.refresher_frequency]
+default = "annually"
+description = "How often all staff complete refresher training."
+
+[parameters.phishing_frequency]
+default = "quarterly"
+description = "How often phishing simulations run."
+
+[parameters.completion_target]
+default = "95%"
+description = "Required training completion rate."
+
+[[roles]]
+role = "Policy owner ({{ owner }})"
+responsibilities = "Owns the awareness program and content, sets targets and reports completion and effectiveness metrics to the {{ approver }}."
+
+[[roles]]
+role = "People and HR"
+responsibilities = "Assigns training at onboarding, records policy acknowledgements and supports follow-up on overdue training."
+
+[[roles]]
+role = "People managers"
+responsibilities = "Ensure their team members complete training on time and reinforce secure behavior."
+
+[[roles]]
+role = "All workforce members"
+responsibilities = "Complete assigned training, follow the policies they acknowledge and report suspicious activity."
+
+[[sections]]
+id = "SA-1"
+title = "Program"
+
+[[sections.requirements]]
+id = "SA-1.1"
+text = "{{ organization }} must operate a documented security awareness program with an annual plan whose topics reflect current threats, incidents and audit findings."
+controls = { iso27001 = ["A.6.3"], soc2 = ["CC1.4", "CC2.2"], nist_csf = ["PR.AT-01"], cis = ["14.1"], gdpr = ["Art. 39(1)(b)"] }
+
+[[sections.requirements]]
+id = "SA-1.2"
+text = "Training content must be reviewed at least annually by the {{ owner }} and updated after significant incidents or changes in policy."
+controls = { iso27001 = ["A.6.3"], soc2 = ["CC2.2"], nist_csf = ["PR.AT-01"], cis = ["14.1"] }
+
+[[sections]]
+id = "SA-2"
+title = "Required training"
+
+[[sections.requirements]]
+id = "SA-2.1"
+text = "New workforce members must complete security and privacy onboarding training and acknowledge core security policies within {{ onboarding_days }} days of starting, and before receiving access to confidential data where practical."
+controls = { iso27001 = ["A.6.3", "A.5.1"], soc2 = ["CC1.4", "CC2.2"], nist_csf = ["PR.AT-01"], cis = ["14.1"], gdpr = ["Art. 32(4)"] }
+
+[[sections.requirements]]
+id = "SA-2.2"
+text = "All workforce members must complete refresher training {{ refresher_frequency }}, covering at least phishing and social engineering, authentication and password managers, data handling, secure remote work and how to report incidents."
+controls = { iso27001 = ["A.6.3"], soc2 = ["CC2.2"], nist_csf = ["PR.AT-01"], cis = ["14.2", "14.3", "14.4", "14.6"], gdpr = ["Art. 32(4)"] }
+
+[[sections.requirements]]
+id = "SA-2.3"
+text = "Staff who handle personal data must receive training on data protection principles, lawful processing, data subject requests and recognizing personal data breaches."
+frameworks = ["gdpr"]
+controls = { gdpr = ["Art. 39(1)(b)", "Art. 32(4)", "Art. 5(1)(f)"] }
+
+[[sections]]
+id = "SA-3"
+title = "Role-based training"
+
+[[sections.requirements]]
+id = "SA-3.1"
+text = "Roles with elevated risk, including engineers, administrators, security staff, finance approvers and executives, must receive additional training specific to the threats and responsibilities of their role at least annually."
+controls = { iso27001 = ["A.6.3"], soc2 = ["CC1.4"], nist_csf = ["PR.AT-02"], cis = ["14.9"] }
+
+[[sections.requirements]]
+id = "SA-3.2"
+text = "Software engineers must complete secure development training covering common vulnerability classes and the organization's secure coding standards."
+controls = { iso27001 = ["A.6.3", "A.8.28"], soc2 = ["CC1.4", "CC8.1"], nist_csf = ["PR.AT-02"], cis = ["16.9"] }
+
+[[sections]]
+id = "SA-4"
+title = "Phishing simulation and reporting"
+
+[[sections.requirements]]
+id = "SA-4.1"
+text = "Phishing simulations must be run {{ phishing_frequency }}. People who fall for a simulation receive just-in-time training; simulations must not be used to punish."
+controls = { iso27001 = ["A.6.3"], soc2 = ["CC2.2"], nist_csf = ["PR.AT-01"], cis = ["14.2"] }
+
+[[sections.requirements]]
+id = "SA-4.2"
+text = "A simple, well-publicized way to report suspicious messages and security concerns must be available to everyone, and reporters must receive feedback."
+controls = { iso27001 = ["A.6.8"], soc2 = ["CC2.2"], nist_csf = ["RS.MA-02"], cis = ["14.6"], gdpr = ["Art. 33(1)"] }
+
+[[sections]]
+id = "SA-5"
+title = "Measurement and accountability"
+
+[[sections.requirements]]
+id = "SA-5.1"
+text = "Training completion must reach at least {{ completion_target }} of in-scope staff. Completion, simulation click and report rates must be tracked and reported to the {{ approver }} at least quarterly."
+controls = { iso27001 = ["A.6.3"], soc2 = ["CC1.4", "CC4.1"], nist_csf = ["PR.AT-01", "GV.RR-04"], cis = ["14.1"] }
+
+[[sections.requirements]]
+id = "SA-5.2"
+text = "Training that is overdue by more than 30 days must be escalated to the person's manager and may result in suspension of access until completed."
+controls = { iso27001 = ["A.6.3", "A.6.4"], soc2 = ["CC1.5"], nist_csf = ["GV.RR-04"], cis = ["14.1"] }
+
+[review]
+cadence_months = 12
+triggers = [
+  "A security incident caused or worsened by a human factor.",
+  "Significant changes to the threat landscape, technology or workforce model.",
+  "New legal or contractual training requirements.",
+]
+
+[[definitions]]
+term = "Phishing simulation"
+definition = "A controlled, harmless email or message designed to measure and improve recognition of phishing."
+
+[[definitions]]
+term = "Workforce member"
+definition = "Any employee, contractor, intern or temporary worker acting on behalf of the organization."

@@ -1,0 +1,50 @@
+# Example of an organization-specific template loaded with:
+#   PolicyBuilder(template_dirs=["examples/custom-templates"])
+#   policyforge generate -f "SOC 2" -t "Acceptable Use" --templates examples/custom-templates
+schema_version = 1
+id = "acceptable-use"
+code = "AU"
+title = "Acceptable Use Policy"
+version = "2026.1"
+aliases = ["aup", "acceptable use"]
+summary = "This policy sets the rules for using {{ organization }} devices, accounts, networks and data."
+purpose = "To protect {{ organization }}, its customers and its people from harm caused by misuse of technology."
+scope = "All workforce members and all {{ organization }} devices, accounts, networks and data."
+exceptions = "Exceptions require written approval from the {{ owner }} and expire after six months."
+enforcement = "Misuse may lead to loss of access and disciplinary action in line with HR procedures."
+related = ["Access Control Policy", "Remote Access Policy", "Security Awareness Policy"]
+
+[parameters.personal_use]
+default = "limited personal use that does not interfere with work or create security risk"
+description = "What personal use of company devices is permitted."
+
+[[roles]]
+role = "Policy owner ({{ owner }})"
+responsibilities = "Maintains the policy and decides on exceptions."
+
+[[roles]]
+role = "All users"
+responsibilities = "Use technology responsibly and report misuse."
+
+[[sections]]
+id = "AU-1"
+title = "Use of company technology"
+
+[[sections.requirements]]
+id = "AU-1.1"
+text = "Company devices and accounts are provided for business purposes; {{ personal_use }} is permitted."
+controls = { iso27001 = ["A.5.1"], soc2 = ["CC2.2"], nist_csf = ["PR.AT-01"], cis = ["14.1"] }
+
+[[sections.requirements]]
+id = "AU-1.2"
+text = "Users must not install unapproved software, disable security tools or connect unmanaged devices to production networks."
+controls = { iso27001 = ["A.8.1"], soc2 = ["CC6.8"], nist_csf = ["PR.PS-01"], cis = ["4.1", "10.1"] }
+
+[[sections.requirements]]
+id = "AU-1.3"
+text = "Confidential data must not be entered into external services, including public AI tools, unless the service is approved for that data classification."
+controls = { iso27001 = ["A.8.3"], soc2 = ["CC6.7"], nist_csf = ["PR.DS-02"], cis = ["14.4"], gdpr = ["Art. 32(4)"] }
+
+[review]
+cadence_months = 12
+triggers = ["Introduction of new collaboration or AI tools."]

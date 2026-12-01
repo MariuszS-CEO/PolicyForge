@@ -1,0 +1,80 @@
+# Safeguard labels are short PolicyForge paraphrases used for identification only. CIS Controls are
+# published by the Center for Internet Security; refer to CIS for the authoritative safeguards.
+key = "cis"
+name = "CIS Critical Security Controls v8.1"
+short_name = "CIS Controls"
+edition = "v8.1"
+aliases = ["CIS", "CIS Controls", "CIS Controls v8", "CIS Controls v8.1", "CIS v8", "CIS v8.1", "CIS CSC", "CIS Critical Security Controls", "CIS18"]
+reference_note = """
+Identifiers refer to CIS Critical Security Controls v8.1 safeguards. Descriptions are short PolicyForge
+paraphrases; obtain the controls from CIS for the full safeguard text and implementation groups.
+"""
+
+[controls]
+"1.1" = "Keep a detailed inventory of enterprise assets"
+"3.6" = "Encrypt data on end-user devices"
+"3.10" = "Encrypt sensitive data in transit"
+"4.1" = "Run a secure configuration process"
+"4.3" = "Configure automatic session locking"
+"4.11" = "Be able to wipe portable devices remotely"
+"5.1" = "Keep an inventory of accounts"
+"5.2" = "Use unique passwords"
+"5.3" = "Disable dormant accounts"
+"5.4" = "Restrict admin privileges to dedicated admin accounts"
+"6.1" = "Have a process for granting access"
+"6.2" = "Have a process for revoking access"
+"6.3" = "Require MFA for externally exposed applications"
+"6.4" = "Require MFA for remote network access"
+"6.5" = "Require MFA for administrative access"
+"6.7" = "Centralize access control"
+"6.8" = "Define and maintain role-based access control"
+"7.3" = "Automate operating system patching"
+"7.4" = "Automate application patching"
+"8.2" = "Collect audit logs"
+"10.1" = "Deploy and maintain anti-malware software"
+"11.1" = "Have a data recovery process"
+"11.2" = "Perform automated backups"
+"11.3" = "Protect recovery data"
+"11.4" = "Keep an isolated instance of recovery data"
+"11.5" = "Test data recovery"
+"12.7" = "Route remote devices through VPN and enterprise AAA"
+"13.1" = "Centralize security event alerting"
+"14.1" = "Run a security awareness program"
+"14.2" = "Train people to recognize social engineering"
+"14.3" = "Train people on authentication best practices"
+"14.4" = "Train people on data handling"
+"14.6" = "Train people to recognize and report incidents"
+"14.9" = "Provide role-specific security training"
+"15.1" = "Keep an inventory of service providers"
+"15.2" = "Maintain a service provider management policy"
+"15.3" = "Classify service providers"
+"15.4" = "Put security requirements in service provider contracts"
+"15.5" = "Assess service providers"
+"15.6" = "Monitor service providers"
+"15.7" = "Decommission service providers securely"
+"16.9" = "Train developers in application security"
+"17.1" = "Designate incident handling personnel"
+"17.2" = "Keep incident contact information current"
+"17.3" = "Have an enterprise process for reporting incidents"
+"17.4" = "Maintain an incident response process"
+"17.5" = "Assign key incident response roles"
+"17.6" = "Define incident communication mechanisms"
+"17.7" = "Run routine incident response exercises"
+"17.8" = "Conduct post-incident reviews"
+"17.9" = "Define security incident thresholds"
+
+[expected]
+access-control = ["5.1", "5.3", "5.4", "6.1", "6.2", "6.3", "6.4", "6.5", "6.8"]
+incident-response = ["17.1", "17.2", "17.3", "17.4", "17.5", "17.6", "17.7", "17.8", "17.9"]
+vendor-management = ["15.1", "15.2", "15.3", "15.4", "15.5", "15.6", "15.7"]
+remote-access = ["3.10", "6.4", "12.7"]
+business-continuity = ["11.1", "11.2", "11.3", "11.4", "11.5"]
+security-awareness = ["14.1", "14.2", "14.3", "14.4", "14.6", "14.9"]
+
+[notes]
+access-control = "Account and access management safeguards in Implementation Group 1 are the minimum for most organizations. Track which safeguards are fully automated versus checked manually."
+incident-response = "Control 17 is largely process-based. Assessors look for a current contact list, a documented process, exercise records and post-incident reviews."
+vendor-management = "Control 15 safeguards map closely to the lifecycle in this policy, from inventory to secure decommissioning."
+remote-access = "Remote access depends on secure configuration and patching of endpoints as well as on network controls; pair this policy with your endpoint baselines."
+business-continuity = "Control 11 focuses on data recovery. Wider continuity planning goes beyond the CIS Controls but builds on tested, isolated backups."
+security-awareness = "Control 14 lists topic areas for awareness training. Use the safeguard list to check the annual curriculum."

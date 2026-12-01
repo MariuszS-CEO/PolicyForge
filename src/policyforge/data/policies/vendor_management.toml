@@ -1,0 +1,172 @@
+# PolicyForge policy template. Original policy language; control IDs reference framework catalogs.
+schema_version = 1
+id = "vendor-management"
+code = "VM"
+title = "Vendor Management Policy"
+version = "2026.1"
+aliases = ["vendor", "vendors", "third party", "third-party risk", "tprm", "supplier", "supplier management", "vendor risk"]
+summary = """
+This policy sets how {{ organization }} selects, contracts with, monitors and offboards vendors that
+access its data or systems or support critical services, in proportion to the risk each one presents.
+"""
+
+purpose = """
+Suppliers extend the attack surface of {{ organization }} and often hold its most sensitive data.
+This policy makes sure vendor risk is understood before a contract is signed, written into the
+contract, monitored for the life of the relationship and closed out cleanly at the end.
+"""
+
+scope = """
+This policy applies to every third party that stores, processes or can access {{ organization }}
+data, connects to its networks or systems, or provides a service whose failure would disrupt
+operations, including SaaS and cloud providers, subprocessors, contractors, consultants and
+open-source support providers. Purely transactional purchases with no data or system access are out
+of scope.
+"""
+
+exceptions = """
+A vendor may be onboarded before due diligence is complete only with a documented, time-bound
+exception approved by the {{ owner }} that limits data and access until the review is finished.
+"""
+
+enforcement = """
+Contracts signed or data shared outside this policy must be reported to the {{ owner }} and reviewed
+retroactively. Repeated non-compliance by a business owner is escalated to the {{ approver }}.
+"""
+
+related = ["Access Control Policy", "Incident Response Policy", "Business Continuity Policy", "Data Processing Agreement Template"]
+
+[parameters.critical_review_frequency]
+default = "annually"
+description = "Reassessment frequency for critical and high-risk vendors."
+
+[parameters.standard_review_frequency]
+default = "every two years"
+description = "Reassessment frequency for moderate-risk vendors."
+
+[parameters.vendor_breach_notice_hours]
+default = "48"
+description = "Maximum hours a vendor has to notify a security incident affecting the organization."
+
+[[roles]]
+role = "Policy owner ({{ owner }})"
+responsibilities = "Owns the vendor risk methodology, approves high-risk vendors and exceptions, and reports vendor risk to the {{ approver }}."
+
+[[roles]]
+role = "Business owner"
+responsibilities = "Sponsors the vendor, states the data and access involved, owns the relationship and ensures reassessments happen on time."
+
+[[roles]]
+role = "Security and privacy reviewers"
+responsibilities = "Perform due diligence, assign the risk tier, define required contractual safeguards and track remediation."
+
+[[roles]]
+role = "Procurement and legal"
+responsibilities = "Ensure no contract is signed before the review is complete and that required security and data protection terms are included."
+
+[[sections]]
+id = "VM-1"
+title = "Inventory and risk tiering"
+
+[[sections.requirements]]
+id = "VM-1.1"
+text = "{{ organization }} must keep a vendor inventory recording each in-scope vendor, its business owner, the services provided, the data types and systems accessed, and the hosting locations."
+controls = { iso27001 = ["A.5.19"], soc2 = ["CC9.2"], nist_csf = ["GV.SC-04"], cis = ["15.1", "15.2"], gdpr = ["Art. 30(1)"] }
+
+[[sections.requirements]]
+id = "VM-1.2"
+text = "Each vendor must be assigned a risk tier (critical, high, moderate or low) based on data sensitivity, level of access, operational dependency and concentration risk."
+controls = { iso27001 = ["A.5.19"], soc2 = ["CC9.2", "CC3.2"], nist_csf = ["GV.SC-04", "GV.SC-07"], cis = ["15.3"] }
+
+[[sections]]
+id = "VM-2"
+title = "Due diligence before onboarding"
+
+[[sections.requirements]]
+id = "VM-2.1"
+text = "Security and privacy due diligence proportionate to the risk tier must be completed and approved before a contract is signed or data is shared. Evidence may include independent assurance reports, certifications, questionnaires and penetration test summaries."
+controls = { iso27001 = ["A.5.19", "A.5.21"], soc2 = ["CC9.2"], nist_csf = ["GV.SC-06"], cis = ["15.4", "15.5"], gdpr = ["Art. 28(1)"] }
+
+[[sections.requirements]]
+id = "VM-2.2"
+text = "Critical and high-risk vendors must be approved by the {{ owner }}. Identified gaps must be remediated before go-live or accepted through the exception process."
+controls = { iso27001 = ["A.5.19"], soc2 = ["CC9.2"], nist_csf = ["GV.SC-06"], cis = ["15.5"] }
+
+[[sections.requirements]]
+id = "VM-2.3"
+text = "Cloud services must be assessed for shared-responsibility boundaries, configuration options, data residency and exit options before adoption."
+controls = { iso27001 = ["A.5.23"], soc2 = ["CC9.2"], nist_csf = ["GV.SC-05"], cis = ["15.4"] }
+
+[[sections]]
+id = "VM-3"
+title = "Contractual safeguards"
+
+[[sections.requirements]]
+id = "VM-3.1"
+text = "Contracts must define security obligations appropriate to the risk tier, including confidentiality, access restrictions, encryption, vulnerability management, right to assess, and subcontractor flow-down."
+controls = { iso27001 = ["A.5.20"], soc2 = ["CC9.2"], nist_csf = ["GV.SC-05"], cis = ["15.4"], gdpr = ["Art. 28(3)"] }
+
+[[sections.requirements]]
+id = "VM-3.2"
+text = "Vendors must be contractually required to notify {{ organization }} of security incidents affecting its data or services within {{ vendor_breach_notice_hours }} hours of discovery and to cooperate with the response."
+controls = { iso27001 = ["A.5.20"], soc2 = ["CC9.2"], nist_csf = ["GV.SC-05"], cis = ["15.4"], gdpr = ["Art. 28(3)", "Art. 33(2)"] }
+
+[[sections.requirements]]
+id = "VM-3.3"
+text = "Vendors processing personal data on behalf of {{ organization }} must sign a data processing agreement that covers documented instructions, confidentiality of personnel, security measures, sub-processor approval, assistance with data subject rights, deletion or return at the end of service, and audit rights."
+frameworks = ["gdpr"]
+controls = { gdpr = ["Art. 28(3)", "Art. 28(2)"] }
+
+[[sections.requirements]]
+id = "VM-3.4"
+text = "Transfers of personal data outside the EEA through a vendor must rely on an adequacy decision or an approved transfer mechanism, supported by a documented transfer risk assessment."
+frameworks = ["gdpr"]
+controls = { gdpr = ["Art. 44", "Art. 46"] }
+
+[[sections]]
+id = "VM-4"
+title = "Ongoing monitoring"
+
+[[sections.requirements]]
+id = "VM-4.1"
+text = "Critical and high-risk vendors must be reassessed {{ critical_review_frequency }} and moderate-risk vendors {{ standard_review_frequency }}, and whenever the service, data or vendor ownership changes materially."
+controls = { iso27001 = ["A.5.22"], soc2 = ["CC9.2"], nist_csf = ["GV.SC-07"], cis = ["15.6"], gdpr = ["Art. 28(3)"] }
+
+[[sections.requirements]]
+id = "VM-4.2"
+text = "Vendor incidents, assurance-report exceptions and service-level failures must be tracked to resolution, and material issues must be escalated to the {{ owner }}."
+controls = { iso27001 = ["A.5.22"], soc2 = ["CC9.2", "CC4.1"], nist_csf = ["GV.SC-07"], cis = ["15.6"] }
+
+[[sections.requirements]]
+id = "VM-4.3"
+text = "Critical vendors must have documented contingency or exit plans so that their failure does not cause an unacceptable disruption."
+controls = { iso27001 = ["A.5.21", "A.5.30"], soc2 = ["CC9.1", "CC9.2"], nist_csf = ["GV.SC-08"], cis = ["15.6"] }
+
+[[sections]]
+id = "VM-5"
+title = "Offboarding"
+
+[[sections.requirements]]
+id = "VM-5.1"
+text = "At the end of a relationship, vendor access must be revoked, credentials rotated, and data returned or destroyed with written confirmation."
+controls = { iso27001 = ["A.5.19", "A.5.22"], soc2 = ["CC9.2", "CC6.2"], nist_csf = ["GV.SC-10"], cis = ["15.7"], gdpr = ["Art. 28(3)"] }
+
+[review]
+cadence_months = 12
+triggers = [
+  "A significant incident at a vendor that affects {{ organization }}.",
+  "New regulatory or contractual requirements concerning suppliers or data transfers.",
+  "A material change in the vendor portfolio, such as adopting a new critical cloud platform.",
+]
+
+[[definitions]]
+term = "Vendor"
+definition = "Any third party that provides goods or services to the organization, including subprocessors and contractors."
+
+[[definitions]]
+term = "Critical vendor"
+definition = "A vendor whose failure or compromise would materially disrupt operations or expose highly sensitive data."
+
+[[definitions]]
+term = "Subprocessor"
+definition = "A third party engaged by a vendor to process the organization's data."

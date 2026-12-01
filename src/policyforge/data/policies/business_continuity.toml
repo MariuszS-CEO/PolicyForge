@@ -1,0 +1,177 @@
+# PolicyForge policy template. Original policy language; control IDs reference framework catalogs.
+schema_version = 1
+id = "business-continuity"
+code = "BC"
+title = "Business Continuity Policy"
+version = "2026.1"
+aliases = ["bcp", "business continuity", "continuity", "disaster recovery", "dr", "bcdr", "resilience"]
+summary = """
+This policy sets how {{ organization }} keeps critical services running, or restores them within
+agreed targets, when people, sites, technology or suppliers are disrupted.
+"""
+
+purpose = """
+Disruptions are inevitable; extended outages are not. This policy ensures that {{ organization }}
+knows which services matter most, sets recovery targets for them, maintains tested plans and
+backups, and keeps information security in place during a disruption.
+"""
+
+scope = """
+This policy applies to all business processes, production and corporate systems, facilities, key
+personnel and critical suppliers of {{ organization }}. It covers business continuity, IT disaster
+recovery and crisis management.
+"""
+
+exceptions = """
+Services may operate temporarily without an approved plan or tested recovery only with a documented
+exception approved by the {{ owner }}, a remediation date and, for tier-1 services, notification to
+the {{ approver }}.
+"""
+
+enforcement = """
+Service owners who fail to maintain or test plans are reported to the {{ approver }}. Missing recovery
+capabilities for critical services are recorded as risks in the risk register.
+"""
+
+related = ["Incident Response Policy", "Vendor Management Policy", "Backup Standard", "Crisis Communication Plan"]
+
+[parameters.tier1_rto]
+default = "4 hours"
+description = "Recovery time objective for tier-1 (customer-critical) services."
+
+[parameters.tier1_rpo]
+default = "15 minutes"
+description = "Recovery point objective for tier-1 services."
+
+[parameters.bia_frequency]
+default = "annually"
+description = "How often the business impact analysis is refreshed."
+
+[parameters.restore_test_frequency]
+default = "quarterly"
+description = "How often backup restores are tested."
+
+[parameters.dr_test_frequency]
+default = "annually"
+description = "How often a full disaster recovery test or failover is performed."
+
+[[roles]]
+role = "Policy owner ({{ owner }})"
+responsibilities = "Owns the continuity program, approves recovery targets with the {{ approver }}, and reports test results and gaps."
+
+[[roles]]
+role = "Crisis management team"
+responsibilities = "Declares a disruption, makes priority decisions, authorizes plan activation and coordinates communications."
+
+[[roles]]
+role = "Service and process owners"
+responsibilities = "Maintain continuity and recovery plans for their services, keep dependencies current and take part in tests."
+
+[[roles]]
+role = "Infrastructure and platform teams"
+responsibilities = "Operate backups, redundancy and failover capabilities so that recovery targets can be met."
+
+[[sections]]
+id = "BC-1"
+title = "Business impact analysis"
+
+[[sections.requirements]]
+id = "BC-1.1"
+text = "A business impact analysis must be performed {{ bia_frequency }} to identify critical services, their dependencies, the impact of disruption over time, and their maximum tolerable downtime."
+controls = { iso27001 = ["A.5.30"], soc2 = ["CC9.1", "A1.1"], nist_csf = ["ID.AM-05", "GV.OC-04"], cis = ["11.1"], gdpr = ["Art. 32(1)(b)"] }
+
+[[sections.requirements]]
+id = "BC-1.2"
+text = "Each critical service must have an approved recovery time objective and recovery point objective. Unless approved otherwise, tier-1 services target an RTO of {{ tier1_rto }} and an RPO of {{ tier1_rpo }}."
+controls = { iso27001 = ["A.5.30", "A.8.14"], soc2 = ["A1.2", "CC9.1"], nist_csf = ["GV.OC-04", "PR.IR-03"], cis = ["11.1"] }
+
+[[sections]]
+id = "BC-2"
+title = "Plans and resilience"
+
+[[sections.requirements]]
+id = "BC-2.1"
+text = "Documented continuity and disaster recovery plans must exist for every critical service, describing activation criteria, roles, recovery steps, communication and return to normal operations."
+controls = { iso27001 = ["A.5.29", "A.5.30"], soc2 = ["A1.2", "CC9.1"], nist_csf = ["ID.IM-04", "RC.RP-01"], cis = ["11.1"], gdpr = ["Art. 32(1)(c)"] }
+
+[[sections.requirements]]
+id = "BC-2.2"
+text = "Critical systems must be designed with redundancy appropriate to their RTO, such as multi-zone deployment, so that a single failure does not cause an outage beyond target."
+controls = { iso27001 = ["A.8.14"], soc2 = ["A1.1", "A1.2"], nist_csf = ["PR.IR-03", "PR.IR-04"], cis = ["11.1"], gdpr = ["Art. 32(1)(b)"] }
+
+[[sections.requirements]]
+id = "BC-2.3"
+text = "Security controls, including access control, logging and encryption, must remain in force during a disruption and recovery. Any temporary relaxation must be approved and reversed."
+controls = { iso27001 = ["A.5.29"], soc2 = ["CC7.5"], nist_csf = ["RC.RP-01"], cis = ["11.1"], gdpr = ["Art. 32(1)(b)"] }
+
+[[sections.requirements]]
+id = "BC-2.4"
+text = "Plans must remain accessible during an outage of primary systems, for example through an offline or independently hosted copy."
+controls = { iso27001 = ["A.5.29"], soc2 = ["A1.2"], nist_csf = ["RC.RP-01"], cis = ["11.1"] }
+
+[[sections]]
+id = "BC-3"
+title = "Backups"
+
+[[sections.requirements]]
+id = "BC-3.1"
+text = "Backups of critical data and system configurations must be automated, encrypted, and kept at a frequency that meets the RPO."
+controls = { iso27001 = ["A.8.13"], soc2 = ["A1.2"], nist_csf = ["PR.DS-11"], cis = ["11.2", "11.3"], gdpr = ["Art. 32(1)(c)"] }
+
+[[sections.requirements]]
+id = "BC-3.2"
+text = "At least one backup copy must be logically isolated or immutable, so that ransomware or a compromised administrator account cannot delete or encrypt it."
+controls = { iso27001 = ["A.8.13"], soc2 = ["A1.2"], nist_csf = ["PR.DS-11"], cis = ["11.4"] }
+
+[[sections.requirements]]
+id = "BC-3.3"
+text = "Restores must be tested {{ restore_test_frequency }} and the integrity of restored data verified, with results recorded."
+controls = { iso27001 = ["A.8.13"], soc2 = ["A1.3"], nist_csf = ["RC.RP-03"], cis = ["11.5"], gdpr = ["Art. 32(1)(d)"] }
+
+[[sections]]
+id = "BC-4"
+title = "Testing and improvement"
+
+[[sections.requirements]]
+id = "BC-4.1"
+text = "Disaster recovery capabilities for tier-1 services must be tested {{ dr_test_frequency }} through failover or full recovery exercises, and continuity plans through at least an annual tabletop exercise."
+controls = { iso27001 = ["A.5.30"], soc2 = ["A1.3"], nist_csf = ["ID.IM-02"], cis = ["11.5"], gdpr = ["Art. 32(1)(d)"] }
+
+[[sections.requirements]]
+id = "BC-4.2"
+text = "Test results that miss an RTO or RPO must generate corrective actions with owners and due dates, tracked to completion and reported to the {{ approver }}."
+controls = { iso27001 = ["A.5.30", "A.5.35"], soc2 = ["A1.3", "CC4.2"], nist_csf = ["ID.IM-02"], cis = ["11.5"] }
+
+[[sections.requirements]]
+id = "BC-4.3"
+text = "Dependencies on critical suppliers must be reflected in plans and tests, and suppliers' own continuity arrangements reviewed through the Vendor Management Policy."
+controls = { iso27001 = ["A.5.21", "A.5.30"], soc2 = ["CC9.2"], nist_csf = ["GV.SC-08"], cis = ["15.6"] }
+
+[[sections]]
+id = "BC-5"
+title = "Crisis communication"
+
+[[sections.requirements]]
+id = "BC-5.1"
+text = "A crisis communication plan must define how employees, customers, regulators and other stakeholders are informed during a disruption, including out-of-band contact methods."
+controls = { iso27001 = ["A.5.29"], soc2 = ["CC2.3"], nist_csf = ["RC.CO-03"], cis = ["17.6"] }
+
+[review]
+cadence_months = 12
+triggers = [
+  "Activation of a continuity or disaster recovery plan.",
+  "A test that misses recovery targets.",
+  "Significant changes to critical services, hosting architecture, sites or key suppliers.",
+]
+
+[[definitions]]
+term = "RTO"
+definition = "Recovery time objective: the target time to restore a service after a disruption."
+
+[[definitions]]
+term = "RPO"
+definition = "Recovery point objective: the maximum acceptable amount of data loss, measured in time."
+
+[[definitions]]
+term = "Business impact analysis"
+definition = "An assessment of how a disruption to each process or service affects the organization over time."

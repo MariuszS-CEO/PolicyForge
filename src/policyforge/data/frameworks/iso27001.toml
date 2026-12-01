@@ -1,0 +1,69 @@
+# Control labels are short PolicyForge paraphrases used to identify controls. They are not the text
+# of ISO/IEC 27001 or 27002; obtain the licensed standard for authoritative wording.
+key = "iso27001"
+name = "ISO/IEC 27001:2022"
+short_name = "ISO 27001"
+edition = "Annex A controls"
+aliases = ["ISO27001", "ISO 27001", "ISO-27001", "27001", "ISO/IEC 27001", "ISMS", "ISO27k"]
+reference_note = """
+Control identifiers refer to ISO/IEC 27001:2022 Annex A. Descriptions are short PolicyForge
+paraphrases, not the standard's text; consult the licensed standard and ISO/IEC 27002 for
+authoritative wording and guidance.
+"""
+
+[controls]
+"A.5.1" = "Information security policies are defined, approved and communicated"
+"A.5.2" = "Security roles and responsibilities are assigned"
+"A.5.3" = "Conflicting duties are separated"
+"A.5.9" = "Information and associated assets are inventoried with owners"
+"A.5.15" = "Rules for physical and logical access are set by business need"
+"A.5.16" = "Identities are managed across their full lifecycle"
+"A.5.17" = "Authentication information is allocated and handled securely"
+"A.5.18" = "Access rights are provisioned, reviewed, changed and removed"
+"A.5.19" = "Supplier security risks are managed"
+"A.5.20" = "Security requirements are agreed in supplier contracts"
+"A.5.21" = "Supply chain (ICT) security risks are managed"
+"A.5.22" = "Supplier services are monitored, reviewed and changes controlled"
+"A.5.23" = "Use of cloud services is secured across acquisition, use and exit"
+"A.5.24" = "Incident management is planned and prepared"
+"A.5.25" = "Security events are assessed and classified"
+"A.5.26" = "Incidents are responded to under documented procedures"
+"A.5.27" = "Lessons from incidents strengthen controls"
+"A.5.28" = "Evidence related to events is identified, collected and preserved"
+"A.5.29" = "Security is maintained during disruption"
+"A.5.30" = "ICT readiness supports business continuity objectives"
+"A.5.31" = "Legal, regulatory and contractual requirements are identified"
+"A.5.35" = "Security approach is independently reviewed"
+"A.6.3" = "Personnel receive security awareness, education and training"
+"A.6.4" = "A disciplinary process addresses policy violations"
+"A.6.5" = "Security duties continue after termination or change of role"
+"A.6.7" = "Remote working is secured"
+"A.6.8" = "Personnel can report observed or suspected security events"
+"A.7.9" = "Assets used off-premises are protected"
+"A.8.1" = "User endpoint devices are protected"
+"A.8.2" = "Privileged access rights are restricted and managed"
+"A.8.3" = "Access to information is restricted per access policy"
+"A.8.5" = "Secure authentication is implemented"
+"A.8.13" = "Backups are maintained and tested"
+"A.8.14" = "Processing facilities have sufficient redundancy"
+"A.8.15" = "Activity logs are produced, protected and analysed"
+"A.8.16" = "Networks, systems and applications are monitored for anomalies"
+"A.8.20" = "Networks and network devices are secured"
+"A.8.24" = "Cryptography is used under defined rules"
+"A.8.28" = "Secure coding principles are applied"
+
+[expected]
+access-control = ["A.5.15", "A.5.16", "A.5.17", "A.5.18", "A.8.2", "A.8.3", "A.8.5"]
+incident-response = ["A.5.24", "A.5.25", "A.5.26", "A.5.27", "A.5.28", "A.6.8"]
+vendor-management = ["A.5.19", "A.5.20", "A.5.21", "A.5.22", "A.5.23"]
+remote-access = ["A.6.7", "A.8.1", "A.8.5", "A.8.20", "A.8.24"]
+business-continuity = ["A.5.29", "A.5.30", "A.8.13", "A.8.14"]
+security-awareness = ["A.6.3", "A.6.8"]
+
+[notes]
+access-control = "Annex A access controls are selected through the risk treatment process and recorded in the Statement of Applicability. Keep evidence of access requests, approvals, reviews and removals; certification auditors sample these records."
+incident-response = "Clause 10 corrective action and Annex A incident controls work together: record every incident, its classification and the corrective actions that follow, and show that lessons learned feed back into the ISMS."
+vendor-management = "Supplier controls apply across the relationship lifecycle. Link each critical supplier to the risks it creates in the ISMS risk register and to the controls in its contract."
+remote-access = "Remote working controls usually combine people, endpoint and network measures. Reference this policy from the Statement of Applicability for each control it supports."
+business-continuity = "The ISMS expects security to continue during disruption, not only services to be restored. A full business continuity management system is a separate discipline; this policy covers the security-relevant core."
+security-awareness = "Clause 7.2 (competence) and 7.3 (awareness) also apply. Retain training records as evidence of competence and awareness for certification audits."

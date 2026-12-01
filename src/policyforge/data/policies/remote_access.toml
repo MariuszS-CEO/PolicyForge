@@ -1,0 +1,157 @@
+# PolicyForge policy template. Original policy language; control IDs reference framework catalogs.
+schema_version = 1
+id = "remote-access"
+code = "RA"
+title = "Remote Access Policy"
+version = "2026.1"
+aliases = ["remote", "remote working", "remote work", "telework", "vpn", "work from home"]
+summary = """
+This policy sets the conditions under which workforce members and third parties may access
+{{ organization }} systems and data from outside its offices or trusted networks.
+"""
+
+purpose = """
+Remote work removes the protection of a controlled office network. This policy ensures that remote
+connections to {{ organization }} are authenticated strongly, made from devices that meet security
+baselines, encrypted end to end and monitored.
+"""
+
+scope = """
+This policy applies to every connection to {{ organization }} systems that does not originate from a
+managed office network, including access through VPN, zero-trust access brokers, virtual desktops,
+remote administration tools and browser access to corporate SaaS, by employees, contractors and
+vendors.
+"""
+
+exceptions = """
+Exceptions, for example temporary use of an unmanaged device for a single application, require
+approval by the {{ owner }}, must be limited to browser-isolated or read-only access where possible, and
+expire within 90 days.
+"""
+
+enforcement = """
+Remote access that bypasses approved controls may be terminated without notice. Violations may lead
+to loss of remote access privileges and disciplinary or contractual action.
+"""
+
+related = ["Access Control Policy", "Security Awareness Policy", "Incident Response Policy", "Acceptable Use Policy"]
+
+[parameters.max_session_hours]
+default = "12"
+description = "Maximum remote session length before re-authentication."
+
+[parameters.patch_days]
+default = "14"
+description = "Days within which critical operating system patches must be installed on remote devices."
+
+[parameters.third_party_access_window]
+default = "the approved maintenance window"
+description = "When third-party remote support sessions may be active."
+
+[[roles]]
+role = "Policy owner ({{ owner }})"
+responsibilities = "Approves remote access technologies and exceptions, and reviews remote access risk with the {{ approver }}."
+
+[[roles]]
+role = "IT operations"
+responsibilities = "Operates remote access platforms, enforces device posture checks and maintains configuration baselines."
+
+[[roles]]
+role = "Security operations"
+responsibilities = "Monitors remote access logs for anomalies such as impossible travel and responds to alerts."
+
+[[roles]]
+role = "Remote users"
+responsibilities = "Use only approved methods and devices, protect their working environment and report lost devices immediately."
+
+[[sections]]
+id = "RA-1"
+title = "Approved access methods"
+
+[[sections.requirements]]
+id = "RA-1.1"
+text = "Remote access to internal systems must use only technologies approved by the {{ owner }}, such as the corporate zero-trust access service or VPN. Personal remote-control tools and port forwarding are prohibited."
+controls = { iso27001 = ["A.6.7", "A.8.20"], soc2 = ["CC6.6"], nist_csf = ["PR.IR-01"], cis = ["12.7"] }
+
+[[sections.requirements]]
+id = "RA-1.2"
+text = "All remote connections must require multi-factor authentication through the central identity provider and re-authenticate at least every {{ max_session_hours }} hours."
+controls = { iso27001 = ["A.8.5"], soc2 = ["CC6.1", "CC6.6"], nist_csf = ["PR.AA-03"], cis = ["6.4"], gdpr = ["Art. 32(1)(b)"] }
+
+[[sections.requirements]]
+id = "RA-1.3"
+text = "Remote access must be authorized per role and grant access only to the applications needed, not to whole network segments."
+controls = { iso27001 = ["A.8.3", "A.8.20"], soc2 = ["CC6.3", "CC6.6"], nist_csf = ["PR.AA-05", "PR.IR-01"], cis = ["6.8"] }
+
+[[sections]]
+id = "RA-2"
+title = "Device requirements"
+
+[[sections.requirements]]
+id = "RA-2.1"
+text = "Devices used for remote access to non-public data must be managed by {{ organization }}, or enrolled in an approved management program, with full-disk encryption, endpoint protection, screen lock and a supported operating system."
+controls = { iso27001 = ["A.8.1"], soc2 = ["CC6.7", "CC6.8"], nist_csf = ["PR.PS-01", "PR.DS-01"], cis = ["3.6", "4.1", "10.1"], gdpr = ["Art. 32(1)(a)"] }
+
+[[sections.requirements]]
+id = "RA-2.2"
+text = "Critical security patches must be installed on remote devices within {{ patch_days }} days of release. Non-compliant devices must be blocked by posture checks until remediated."
+controls = { iso27001 = ["A.8.1"], soc2 = ["CC6.8", "CC7.1"], nist_csf = ["PR.PS-02"], cis = ["7.3", "7.4"] }
+
+[[sections.requirements]]
+id = "RA-2.3"
+text = "Lost or stolen devices must be reported within one hour of discovery so they can be locked or wiped remotely."
+controls = { iso27001 = ["A.7.9", "A.6.8"], soc2 = ["CC6.8"], nist_csf = ["PR.DS-01"], cis = ["4.11"], gdpr = ["Art. 33(1)"] }
+
+[[sections]]
+id = "RA-3"
+title = "Data protection while remote"
+
+[[sections.requirements]]
+id = "RA-3.1"
+text = "All remote traffic must be encrypted in transit with current, strong protocols. Public or shared networks may be used only through the approved encrypted access service."
+controls = { iso27001 = ["A.8.24", "A.8.20"], soc2 = ["CC6.7"], nist_csf = ["PR.DS-02"], cis = ["3.10"], gdpr = ["Art. 32(1)(a)"] }
+
+[[sections.requirements]]
+id = "RA-3.2"
+text = "Remote users must prevent overlooking and eavesdropping, must not print or store confidential data on personal equipment, and must lock devices when unattended."
+controls = { iso27001 = ["A.6.7", "A.7.9"], soc2 = ["CC6.7"], nist_csf = ["PR.AT-01"], cis = ["14.4"] }
+
+[[sections.requirements]]
+id = "RA-3.3"
+text = "Remote access to systems that process personal data from outside the EEA must be assessed as a potential international transfer before it is permitted."
+frameworks = ["gdpr"]
+controls = { gdpr = ["Art. 44", "Art. 32(1)(b)"] }
+
+[[sections]]
+id = "RA-4"
+title = "Third-party remote access"
+
+[[sections.requirements]]
+id = "RA-4.1"
+text = "Vendor remote access must be individually named, approved by the system owner, limited to {{ third_party_access_window }}, recorded, and disabled when not in use."
+controls = { iso27001 = ["A.5.20", "A.8.2"], soc2 = ["CC6.2", "CC9.2"], nist_csf = ["GV.SC-05", "PR.AA-05"], cis = ["6.1", "15.4"] }
+
+[[sections]]
+id = "RA-5"
+title = "Monitoring"
+
+[[sections.requirements]]
+id = "RA-5.1"
+text = "Remote access sessions must be logged with user, device, source and time, and monitored for anomalous patterns. Logs must be retained in line with the logging standard."
+controls = { iso27001 = ["A.8.15", "A.8.16"], soc2 = ["CC7.2"], nist_csf = ["DE.CM-03", "DE.CM-01"], cis = ["8.2", "13.1"], gdpr = ["Art. 32(1)(d)"] }
+
+[review]
+cadence_months = 12
+triggers = [
+  "Adoption of a new remote access technology or a change of architecture, such as moving to zero-trust access.",
+  "A security incident involving remote access or a lost device.",
+  "Material changes to where the workforce is located.",
+]
+
+[[definitions]]
+term = "Remote access"
+definition = "Any access to organizational systems from a network the organization does not control."
+
+[[definitions]]
+term = "Posture check"
+definition = "An automated check of device health (encryption, patch level, endpoint protection) before access is granted."

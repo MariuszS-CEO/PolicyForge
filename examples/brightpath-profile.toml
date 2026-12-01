@@ -1,0 +1,22 @@
+# Organization profile for the fictional demo company "Brightpath Cloud (sample)".
+# Brightpath Cloud is invented for examples. It is not a real company and not the maintainer's
+# organization. Copy this file and replace the values with your own.
+#
+#   policyforge pack --framework ISO27001 --profile examples/brightpath-profile.toml -o policies/
+
+[organization]
+name = "Brightpath Cloud (sample)"
+owner = "Chief Information Security Officer"
+approver = "Executive Risk Committee"
+classification = "Internal"
+document_prefix = "BPC"
+
+# Parameter overrides apply to every template that declares the parameter.
+[parameters]
+access_review_frequency = "quarterly"
+privileged_review_frequency = "monthly"
+deprovision_sla = "4 hours"
+tier1_rto = "2 hours"
+tier1_rpo = "5 minutes"
+phishing_frequency = "monthly"
+vendor_breach_notice_hours = "24"

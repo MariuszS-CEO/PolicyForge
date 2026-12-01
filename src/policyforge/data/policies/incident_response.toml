@@ -1,0 +1,199 @@
+# PolicyForge policy template. Original policy language; control IDs reference framework catalogs.
+schema_version = 1
+id = "incident-response"
+code = "IR"
+title = "Incident Response Policy"
+version = "2026.1"
+aliases = ["incident", "ir", "incident management", "security incident", "breach response"]
+summary = """
+This policy defines how {{ organization }} prepares for, detects, triages, contains, recovers from and
+learns from security incidents, including incidents involving personal data.
+"""
+
+purpose = """
+A fast, coordinated response limits the impact of security incidents on customers, data and
+operations. This policy gives {{ organization }} a single severity model, clear decision rights and
+the notification discipline that contracts and regulations expect.
+"""
+
+scope = """
+This policy covers any actual or suspected event that compromises the confidentiality, integrity or
+availability of {{ organization }} information or systems, including those operated by suppliers on
+its behalf. It applies to all workforce members and to third parties with incident-reporting
+obligations under contract.
+"""
+
+exceptions = """
+The incident commander may deviate from this policy during an active incident when following it
+would increase harm, provided the deviation and its rationale are recorded in the incident timeline
+and reviewed in the post-incident review. Standing exceptions require approval by the {{ owner }}.
+"""
+
+enforcement = """
+Failure to report a known incident, or concealment or destruction of evidence, is a serious breach of
+this policy and may lead to disciplinary action. Suppliers that fail to meet contractual
+incident-reporting obligations are handled under the Vendor Management Policy.
+"""
+
+related = ["Business Continuity Policy", "Access Control Policy", "Vendor Management Policy", "Incident Response Plan and Playbooks"]
+
+[parameters.sev1_response_minutes]
+default = "30"
+description = "Maximum time to engage the incident commander for a critical (SEV-1) incident."
+
+[parameters.sev2_response_hours]
+default = "4"
+description = "Maximum time to begin response for a high (SEV-2) incident."
+
+[parameters.exercise_frequency]
+default = "at least twice a year"
+description = "How often the response plan is exercised."
+
+[parameters.postmortem_days]
+default = "10 business days"
+description = "Deadline for the post-incident review after closure."
+
+[parameters.reporting_channel]
+default = "the security incident channel or security@ mailbox"
+description = "Where anyone reports a suspected incident."
+
+[[roles]]
+role = "Policy owner ({{ owner }})"
+responsibilities = "Owns the response plan, declares SEV-1 incidents, decides on external notification with legal counsel, and briefs the {{ approver }}."
+
+[[roles]]
+role = "Incident commander"
+responsibilities = "Leads an individual incident: sets priorities, assigns tasks, keeps the timeline and decides when to escalate or close."
+
+[[roles]]
+role = "Security operations"
+responsibilities = "Monitors alerts, performs triage and investigation, collects evidence and executes containment."
+
+[[roles]]
+role = "Legal, privacy and communications"
+responsibilities = "Assess notification duties, prepare regulator, customer and public communications, and preserve privilege where appropriate."
+
+[[roles]]
+role = "All workforce members"
+responsibilities = "Report suspected incidents immediately through {{ reporting_channel }} and preserve, not destroy, potential evidence."
+
+[[sections]]
+id = "IR-1"
+title = "Preparation"
+
+[[sections.requirements]]
+id = "IR-1.1"
+text = "{{ organization }} must maintain a documented incident response plan with playbooks for its most likely incident types, including credential compromise, ransomware, data exposure and supplier compromise."
+controls = { iso27001 = ["A.5.24"], soc2 = ["CC7.3", "CC7.4"], nist_csf = ["ID.IM-04"], cis = ["17.4"], gdpr = ["Art. 32(1)(c)"] }
+
+[[sections.requirements]]
+id = "IR-1.2"
+text = "Named primary and backup responders, with current contact details for internal teams, counsel, insurers and key suppliers, must be maintained and verified each quarter."
+controls = { iso27001 = ["A.5.24", "A.5.2"], soc2 = ["CC7.4"], nist_csf = ["GV.RR-02"], cis = ["17.1", "17.2", "17.5"] }
+
+[[sections.requirements]]
+id = "IR-1.3"
+text = "The plan must be exercised {{ exercise_frequency }}, including at least one scenario per year that involves executive decision-making, and improvements must be tracked to completion."
+controls = { iso27001 = ["A.5.24", "A.5.27"], soc2 = ["CC7.5"], nist_csf = ["ID.IM-02"], cis = ["17.7"], gdpr = ["Art. 32(1)(d)"] }
+
+[[sections]]
+id = "IR-2"
+title = "Detection and reporting"
+
+[[sections.requirements]]
+id = "IR-2.1"
+text = "Security-relevant logs from identity, endpoint, network, cloud and critical applications must be centrally collected and monitored for anomalies."
+controls = { iso27001 = ["A.8.15", "A.8.16"], soc2 = ["CC7.2"], nist_csf = ["DE.CM-01", "DE.AE-02"], cis = ["8.2", "13.1"] }
+
+[[sections.requirements]]
+id = "IR-2.2"
+text = "Anyone who suspects an incident must report it without delay through {{ reporting_channel }}. Good-faith reports must never lead to retaliation."
+controls = { iso27001 = ["A.6.8"], soc2 = ["CC2.2"], nist_csf = ["RS.MA-02"], cis = ["17.3"], gdpr = ["Art. 33(1)"] }
+
+[[sections]]
+id = "IR-3"
+title = "Triage and severity"
+
+[[sections.requirements]]
+id = "IR-3.1"
+text = "Each reported event must be triaged, recorded in the incident tracker, and classified as SEV-1 (critical), SEV-2 (high), SEV-3 (moderate) or SEV-4 (low) using the severity matrix in the response plan."
+controls = { iso27001 = ["A.5.25"], soc2 = ["CC7.3"], nist_csf = ["RS.MA-03", "DE.AE-08"], cis = ["17.9"] }
+
+[[sections.requirements]]
+id = "IR-3.2"
+text = "An incident commander must be engaged within {{ sev1_response_minutes }} minutes for SEV-1 incidents and within {{ sev2_response_hours }} hours for SEV-2 incidents, at any time of day."
+controls = { iso27001 = ["A.5.26"], soc2 = ["CC7.4"], nist_csf = ["RS.MA-04"], cis = ["17.5"] }
+
+[[sections]]
+id = "IR-4"
+title = "Containment, eradication and recovery"
+
+[[sections.requirements]]
+id = "IR-4.1"
+text = "Responders must contain the incident to prevent further harm, eradicate the root cause, and restore affected services from known-good sources before declaring recovery."
+controls = { iso27001 = ["A.5.26"], soc2 = ["CC7.4", "CC7.5"], nist_csf = ["RS.MI-01", "RS.MI-02", "RC.RP-01"], cis = ["17.4"], gdpr = ["Art. 32(1)(c)"] }
+
+[[sections.requirements]]
+id = "IR-4.2"
+text = "Evidence must be collected and preserved with a documented chain of custody whenever an incident may lead to legal, regulatory or disciplinary action."
+controls = { iso27001 = ["A.5.28"], soc2 = ["CC7.4"], nist_csf = ["RS.AN-03"], cis = ["17.4"] }
+
+[[sections]]
+id = "IR-5"
+title = "Communication and notification"
+
+[[sections.requirements]]
+id = "IR-5.1"
+text = "Status updates must be shared with leadership and affected internal teams at a cadence set by the incident commander, at least every four hours during an active SEV-1."
+controls = { iso27001 = ["A.5.26"], soc2 = ["CC2.2"], nist_csf = ["RS.CO-02"], cis = ["17.6"] }
+
+[[sections.requirements]]
+id = "IR-5.2"
+text = "Customer, regulator, insurer and law-enforcement notifications must be decided by the {{ owner }} with legal counsel and issued within contractual and statutory deadlines."
+controls = { iso27001 = ["A.5.26", "A.5.31"], soc2 = ["CC2.3", "CC7.4"], nist_csf = ["RS.CO-02", "RS.CO-03"], cis = ["17.6"], gdpr = ["Art. 33(1)", "Art. 34"] }
+
+[[sections.requirements]]
+id = "IR-5.3"
+text = "A personal data breach likely to result in a risk to individuals must be notified to the competent supervisory authority without undue delay and, where feasible, within 72 hours of becoming aware of it. Every personal data breach, notified or not, must be documented with its facts, effects and remedial action."
+frameworks = ["gdpr"]
+controls = { gdpr = ["Art. 33(1)", "Art. 33(5)"] }
+
+[[sections.requirements]]
+id = "IR-5.4"
+text = "Where a breach is likely to result in a high risk to individuals, the affected individuals must be informed in clear and plain language without undue delay, unless a documented legal exemption applies."
+frameworks = ["gdpr"]
+controls = { gdpr = ["Art. 34"] }
+
+[[sections]]
+id = "IR-6"
+title = "Post-incident review"
+
+[[sections.requirements]]
+id = "IR-6.1"
+text = "A blameless post-incident review must be completed within {{ postmortem_days }} of closing any SEV-1 or SEV-2 incident, covering timeline, root cause, impact and corrective actions with owners and due dates."
+controls = { iso27001 = ["A.5.27"], soc2 = ["CC7.5"], nist_csf = ["RS.AN-03", "ID.IM-04"], cis = ["17.8"] }
+
+[[sections.requirements]]
+id = "IR-6.2"
+text = "Incident metrics, including counts by severity, time to detect and time to contain, must be reported to the {{ approver }} at least quarterly."
+controls = { iso27001 = ["A.5.27"], soc2 = ["CC4.1"], nist_csf = ["ID.IM-04"], cis = ["17.8"] }
+
+[review]
+cadence_months = 12
+triggers = [
+  "Every SEV-1 incident and any exercise that reveals a material gap.",
+  "Changes to notification laws or customer contractual commitments.",
+  "Significant changes to the technology stack, monitoring tools or response partners.",
+]
+
+[[definitions]]
+term = "Security event"
+definition = "An observable occurrence that may indicate a security issue but has not yet been confirmed as harmful."
+
+[[definitions]]
+term = "Security incident"
+definition = "A confirmed or reasonably suspected event that compromises the confidentiality, integrity or availability of information or systems."
+
+[[definitions]]
+term = "Personal data breach"
+definition = "A security incident leading to accidental or unlawful destruction, loss, alteration, unauthorized disclosure of, or access to, personal data."

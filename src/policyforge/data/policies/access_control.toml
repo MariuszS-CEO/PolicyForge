@@ -1,0 +1,214 @@
+# PolicyForge policy template. Original policy language; control IDs reference framework catalogs.
+schema_version = 1
+id = "access-control"
+code = "AC"
+title = "Access Control Policy"
+version = "2026.1"
+aliases = ["access", "iam", "identity and access", "identity and access management", "logical access"]
+summary = """
+This policy sets the rules {{ organization }} follows to grant, use, review and remove access to
+information and systems, so that every person and service has only the access their role requires.
+"""
+
+purpose = """
+Unauthorized or excessive access is one of the most common causes of data exposure. This policy
+establishes how {{ organization }} applies least privilege, need-to-know and segregation of duties to
+its information assets, and how it proves that access remains appropriate over time.
+"""
+
+scope = """
+This policy applies to all workforce members, contractors and third parties who access
+{{ organization }} information, and to every system that stores or processes it: production and
+corporate applications, cloud accounts, infrastructure, databases, endpoints, source code
+repositories and SaaS tools. It covers human, service, shared and emergency accounts.
+"""
+
+exceptions = """
+Exceptions must be requested in writing, state the business reason, the risk, compensating controls
+and an expiry date of no more than twelve months, and be approved by the {{ owner }}. Approved exceptions
+are recorded in the risk register and re-evaluated before they expire.
+"""
+
+enforcement = """
+Violations may lead to removal of access and disciplinary action up to and including termination of
+employment or contract, in line with applicable law and {{ organization }} HR procedures. Suspected
+misuse of access must be reported as a security incident.
+"""
+
+related = ["Incident Response Policy", "Remote Access Policy", "Vendor Management Policy", "Logging and Monitoring Standard"]
+
+[parameters.access_review_frequency]
+default = "quarterly"
+description = "How often system owners recertify standard user access."
+
+[parameters.privileged_review_frequency]
+default = "monthly"
+description = "How often privileged and administrative access is recertified."
+
+[parameters.deprovision_sla]
+default = "24 hours"
+description = "Maximum time to remove access after a termination is recorded."
+
+[parameters.inactive_account_days]
+default = "45"
+description = "Days of inactivity after which an account is disabled."
+
+[parameters.min_password_length]
+default = "14"
+description = "Minimum length for passwords where a password is still used."
+
+[parameters.session_timeout_minutes]
+default = "15"
+description = "Idle time after which interactive sessions lock or end."
+
+[[roles]]
+role = "Policy owner ({{ owner }})"
+responsibilities = "Maintains this policy, approves exceptions, and reports access review results to the {{ approver }}."
+
+[[roles]]
+role = "System owners"
+responsibilities = "Define roles and entitlements for their systems, approve access requests and complete access reviews on schedule."
+
+[[roles]]
+role = "IT and identity operations"
+responsibilities = "Provision and remove accounts through the approved workflow, operate the identity provider and keep access records."
+
+[[roles]]
+role = "People managers"
+responsibilities = "Request access that matches job duties and notify HR and IT promptly of role changes and departures."
+
+[[roles]]
+role = "All users"
+responsibilities = "Protect their credentials, use access only for authorized purposes and report suspected misuse."
+
+[[sections]]
+id = "AC-1"
+title = "Access principles"
+
+[[sections.requirements]]
+id = "AC-1.1"
+text = "Access must be granted on the basis of least privilege and business need-to-know, using documented roles wherever a system supports them."
+controls = { iso27001 = ["A.5.15", "A.8.3"], soc2 = ["CC6.1", "CC6.3"], nist_csf = ["PR.AA-05"], cis = ["6.8"], gdpr = ["Art. 25(2)", "Art. 32(1)(b)"] }
+
+[[sections.requirements]]
+id = "AC-1.2"
+text = "Conflicting duties, such as requesting and approving one's own access or developing and deploying unreviewed code to production, must be separated or covered by a documented compensating control."
+controls = { iso27001 = ["A.5.3"], soc2 = ["CC5.1"], nist_csf = ["PR.AA-05"], cis = ["6.8"] }
+
+[[sections.requirements]]
+id = "AC-1.3"
+text = "Each system must have a named system owner who is accountable for approving and reviewing access to it."
+controls = { iso27001 = ["A.5.9", "A.5.15"], soc2 = ["CC6.1"], nist_csf = ["ID.AM-02"], cis = ["1.1"] }
+
+[[sections]]
+id = "AC-2"
+title = "Account lifecycle"
+
+[[sections.requirements]]
+id = "AC-2.1"
+text = "Every account must be uniquely attributable to one person or one service. Shared accounts are prohibited unless an exception records the owner, purpose and compensating monitoring."
+controls = { iso27001 = ["A.5.16"], soc2 = ["CC6.2"], nist_csf = ["PR.AA-01"], cis = ["5.1"], gdpr = ["Art. 32(1)(b)"] }
+
+[[sections.requirements]]
+id = "AC-2.2"
+text = "Access must be requested through the approved workflow, approved by the system owner or delegate, and recorded before it is provisioned."
+controls = { iso27001 = ["A.5.18"], soc2 = ["CC6.2"], nist_csf = ["PR.AA-05"], cis = ["6.1"] }
+
+[[sections.requirements]]
+id = "AC-2.3"
+text = "When a person changes role, access that is no longer required must be removed within ten business days of the change."
+controls = { iso27001 = ["A.5.18", "A.6.5"], soc2 = ["CC6.3"], nist_csf = ["PR.AA-05"], cis = ["6.2"] }
+
+[[sections.requirements]]
+id = "AC-2.4"
+text = "All access for departing workforce members and third parties must be revoked within {{ deprovision_sla }} of the departure being recorded, and immediately for involuntary terminations."
+controls = { iso27001 = ["A.5.18", "A.6.5"], soc2 = ["CC6.2", "CC6.3"], nist_csf = ["PR.AA-05"], cis = ["6.2"], gdpr = ["Art. 32(1)(b)"] }
+
+[[sections.requirements]]
+id = "AC-2.5"
+text = "Accounts inactive for {{ inactive_account_days }} days must be disabled automatically or through a documented monthly check."
+controls = { iso27001 = ["A.5.18"], soc2 = ["CC6.2"], nist_csf = ["PR.AA-01"], cis = ["5.3"] }
+
+[[sections]]
+id = "AC-3"
+title = "Authentication"
+
+[[sections.requirements]]
+id = "AC-3.1"
+text = "Multi-factor authentication must be enforced for remote access, for all administrative access, for access to production environments and for every internet-facing application that holds non-public data."
+controls = { iso27001 = ["A.8.5"], soc2 = ["CC6.1", "CC6.6"], nist_csf = ["PR.AA-03"], cis = ["6.3", "6.4", "6.5"], gdpr = ["Art. 32(1)(b)"] }
+
+[[sections.requirements]]
+id = "AC-3.2"
+text = "Where passwords are used they must be at least {{ min_password_length }} characters, checked against known-compromised password lists, and never shared, written in plain text or reused across systems. Periodic forced rotation is not required unless compromise is suspected."
+controls = { iso27001 = ["A.5.17"], soc2 = ["CC6.1"], nist_csf = ["PR.AA-01"], cis = ["5.2"] }
+
+[[sections.requirements]]
+id = "AC-3.3"
+text = "Workforce access must be federated through the central identity provider wherever a system supports single sign-on."
+controls = { iso27001 = ["A.5.16", "A.8.5"], soc2 = ["CC6.1"], nist_csf = ["PR.AA-01", "PR.AA-03"], cis = ["6.7"] }
+
+[[sections.requirements]]
+id = "AC-3.4"
+text = "Interactive sessions must lock or terminate after {{ session_timeout_minutes }} minutes of inactivity."
+controls = { iso27001 = ["A.8.5"], soc2 = ["CC6.1"], nist_csf = ["PR.AA-03"], cis = ["4.3"] }
+
+[[sections]]
+id = "AC-4"
+title = "Privileged access"
+
+[[sections.requirements]]
+id = "AC-4.1"
+text = "Administrative privileges must be assigned to dedicated administrative accounts separate from the person's everyday account, and granted just-in-time where the platform supports it."
+controls = { iso27001 = ["A.8.2"], soc2 = ["CC6.1", "CC6.3"], nist_csf = ["PR.AA-05"], cis = ["5.4"] }
+
+[[sections.requirements]]
+id = "AC-4.2"
+text = "Privileged activity must be logged to a system the administrator cannot alter, and the logs must be retained in line with the logging standard."
+controls = { iso27001 = ["A.8.15"], soc2 = ["CC7.2"], nist_csf = ["DE.CM-03"], cis = ["8.2"], gdpr = ["Art. 32(1)(d)"] }
+
+[[sections.requirements]]
+id = "AC-4.3"
+text = "Emergency (break-glass) accounts must be sealed, monitored for any use, and have their credentials rotated after each use."
+controls = { iso27001 = ["A.8.2", "A.5.17"], soc2 = ["CC6.1"], nist_csf = ["PR.AA-05"], cis = ["5.4"] }
+
+[[sections]]
+id = "AC-5"
+title = "Access reviews"
+
+[[sections.requirements]]
+id = "AC-5.1"
+text = "System owners must recertify standard user access {{ access_review_frequency }} and privileged access {{ privileged_review_frequency }}. Access that is not recertified must be removed."
+controls = { iso27001 = ["A.5.18"], soc2 = ["CC6.2", "CC6.3"], nist_csf = ["PR.AA-05"], cis = ["5.1", "6.2"], gdpr = ["Art. 32(1)(d)"] }
+
+[[sections.requirements]]
+id = "AC-5.2"
+text = "Review evidence, including reviewer, date, decisions and completed removals, must be retained for at least the audit period."
+controls = { iso27001 = ["A.5.18"], soc2 = ["CC6.3", "CC4.1"], nist_csf = ["PR.AA-05"], cis = ["5.1"] }
+
+[[sections.requirements]]
+id = "AC-5.3"
+text = "Access to personal data must be limited to roles with a documented processing purpose, and staff with such access must be bound by confidentiality obligations."
+frameworks = ["gdpr"]
+controls = { gdpr = ["Art. 29", "Art. 32(4)", "Art. 5(1)(f)"] }
+
+[review]
+cadence_months = 12
+triggers = [
+  "A significant change to the identity provider, core systems or organizational structure.",
+  "A security incident involving misuse of credentials or access.",
+  "A material change in legal, regulatory or contractual obligations.",
+  "Findings from an internal or external audit related to access.",
+]
+
+[[definitions]]
+term = "Least privilege"
+definition = "Granting only the minimum access needed to perform an authorized task."
+
+[[definitions]]
+term = "Privileged access"
+definition = "Access that can change system configuration, security settings, other users' access or large volumes of data."
+
+[[definitions]]
+term = "Break-glass account"
+definition = "A tightly controlled account reserved for emergencies when normal administrative access is unavailable."

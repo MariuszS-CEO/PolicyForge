@@ -1,0 +1,55 @@
+# Criteria labels are short PolicyForge paraphrases used to identify criteria. They are not the text
+# of the AICPA Trust Services Criteria; refer to the AICPA publication for authoritative wording.
+key = "soc2"
+name = "SOC 2 (AICPA Trust Services Criteria)"
+short_name = "SOC 2"
+edition = "TSC 2017, revised points of focus 2022"
+aliases = ["SOC2", "SOC 2", "SOC-2", "SOC 2 Type II", "SOC2 Type 2", "TSC", "Trust Services Criteria"]
+reference_note = """
+Identifiers refer to the AICPA Trust Services Criteria (Common Criteria and Availability). Descriptions
+are short PolicyForge paraphrases. A policy supports, but does not by itself demonstrate, a criterion;
+your auditor tests the design and operating effectiveness of controls.
+"""
+
+[controls]
+"CC1.4" = "Commitment to attract, develop and retain competent people"
+"CC1.5" = "People are held accountable for their control responsibilities"
+"CC2.2" = "Security objectives and responsibilities are communicated internally"
+"CC2.3" = "Relevant matters are communicated with external parties"
+"CC3.2" = "Risks to objectives are identified and analysed"
+"CC4.1" = "Ongoing and separate evaluations confirm controls are present and functioning"
+"CC4.2" = "Control deficiencies are communicated to those responsible for action"
+"CC5.1" = "Control activities are selected to mitigate risks, including segregation of duties"
+"CC6.1" = "Logical access security over protected information assets"
+"CC6.2" = "Users are registered, authorized and removed in a controlled way"
+"CC6.3" = "Access is role-based, least-privilege and modified or removed when needed"
+"CC6.6" = "Protections against threats from outside system boundaries"
+"CC6.7" = "Transmission, movement and removal of information is restricted and protected"
+"CC6.8" = "Unauthorized or malicious software is prevented or detected"
+"CC7.1" = "Configurations and vulnerabilities are detected and monitored"
+"CC7.2" = "System components are monitored for anomalies indicating threats"
+"CC7.3" = "Security events are evaluated to determine whether they are incidents"
+"CC7.4" = "Incidents are responded to under a defined program"
+"CC7.5" = "Recovery from incidents is identified, developed and carried out"
+"CC8.1" = "Changes are authorized, designed, tested, approved and implemented"
+"CC9.1" = "Risk mitigation activities address potential business disruption"
+"CC9.2" = "Vendor and business partner risks are assessed and managed"
+"A1.1" = "Processing capacity is managed to meet availability objectives"
+"A1.2" = "Environmental protections, backup and recovery infrastructure are in place"
+"A1.3" = "Recovery plan procedures are tested"
+
+[expected]
+access-control = ["CC6.1", "CC6.2", "CC6.3"]
+incident-response = ["CC7.2", "CC7.3", "CC7.4", "CC7.5"]
+vendor-management = ["CC9.2"]
+remote-access = ["CC6.1", "CC6.6", "CC6.7", "CC6.8"]
+business-continuity = ["A1.2", "A1.3", "CC9.1"]
+security-awareness = ["CC1.4", "CC2.2"]
+
+[notes]
+access-control = "Auditors typically sample new hires, terminations and access reviews across the audit period. Make sure ticketing and identity-provider records can show each step required here with dates."
+incident-response = "Even when no major incident occurs, a Type II report expects evidence that the process operates: triaged alerts, a tabletop exercise and a completed post-incident or exercise review."
+vendor-management = "Carved-out subservice organizations and complementary user entity controls in vendors' own SOC 2 reports should be reviewed and tracked as part of due diligence."
+remote-access = "Remote access evidence usually includes the identity-provider MFA configuration, device management compliance reports and VPN or access-broker logs."
+business-continuity = "Availability criteria apply only if Availability is in scope of the report. CC9.1 applies to every SOC 2 engagement."
+security-awareness = "Keep completion reports and policy acknowledgements for every in-scope person, including contractors, for the full audit period."

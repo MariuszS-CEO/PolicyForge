@@ -1,0 +1,69 @@
+# Labels are short PolicyForge paraphrases of NIST CSF 2.0 subcategories, used for identification.
+key = "nist_csf"
+name = "NIST Cybersecurity Framework 2.0"
+short_name = "NIST CSF"
+edition = "2.0 (2024)"
+aliases = ["NIST CSF", "NIST-CSF", "NISTCSF", "CSF", "CSF 2.0", "NIST CSF 2.0", "NIST Cybersecurity Framework"]
+reference_note = """
+Identifiers refer to NIST CSF 2.0 subcategories. Descriptions are short PolicyForge paraphrases; see
+the NIST publication and its informative references for full outcomes and implementation examples.
+"""
+
+[controls]
+"GV.OC-04" = "Critical objectives, capabilities and services that stakeholders depend on are understood"
+"GV.RR-02" = "Cybersecurity roles, responsibilities and authorities are established and communicated"
+"GV.RR-04" = "Cybersecurity is included in human resources practices"
+"GV.SC-04" = "Suppliers are known and prioritized by criticality"
+"GV.SC-05" = "Supply chain security requirements are set in contracts and agreements"
+"GV.SC-06" = "Due diligence reduces risk before entering supplier relationships"
+"GV.SC-07" = "Supplier risks are understood, recorded, prioritized and monitored over the relationship"
+"GV.SC-08" = "Relevant suppliers are included in incident planning, response and recovery"
+"GV.SC-10" = "Supply chain plans cover activities after a partnership or service ends"
+"ID.AM-02" = "Software, services and systems are inventoried"
+"ID.AM-05" = "Assets are prioritized by classification, criticality and mission impact"
+"ID.IM-02" = "Improvements are identified from security tests and exercises"
+"ID.IM-04" = "Incident response and other cybersecurity plans are established, maintained and improved"
+"PR.AA-01" = "Identities and credentials are managed"
+"PR.AA-03" = "Users, services and hardware are authenticated"
+"PR.AA-05" = "Access permissions are defined, enforced and reviewed with least privilege and separation of duties"
+"PR.AT-01" = "Personnel receive general awareness and training"
+"PR.AT-02" = "Personnel in specialized roles receive role-specific training"
+"PR.DS-01" = "Data at rest is protected"
+"PR.DS-02" = "Data in transit is protected"
+"PR.DS-11" = "Backups are created, protected, maintained and tested"
+"PR.IR-01" = "Networks and environments are protected from unauthorized logical access"
+"PR.IR-03" = "Resilience mechanisms meet requirements in normal and adverse situations"
+"PR.IR-04" = "Adequate resource capacity is maintained"
+"PR.PS-01" = "Configuration management practices are applied"
+"PR.PS-02" = "Software is maintained, replaced and removed according to risk"
+"DE.CM-01" = "Networks and network services are monitored for adverse events"
+"DE.CM-03" = "Personnel activity and technology usage are monitored for adverse events"
+"DE.AE-02" = "Potentially adverse events are analysed"
+"DE.AE-08" = "Incidents are declared when events meet defined criteria"
+"RS.MA-02" = "Incident reports are triaged and validated"
+"RS.MA-03" = "Incidents are categorized and prioritized"
+"RS.MA-04" = "Incidents are escalated or elevated as needed"
+"RS.AN-03" = "Analysis establishes what happened and the root cause"
+"RS.CO-02" = "Internal and external stakeholders are notified of incidents"
+"RS.CO-03" = "Information is shared with designated stakeholders"
+"RS.MI-01" = "Incidents are contained"
+"RS.MI-02" = "Incidents are eradicated"
+"RC.RP-01" = "The recovery portion of the incident response plan is executed"
+"RC.RP-03" = "Integrity of backups and restoration assets is verified before use"
+"RC.CO-03" = "Recovery activities and progress are communicated to stakeholders"
+
+[expected]
+access-control = ["PR.AA-01", "PR.AA-03", "PR.AA-05"]
+incident-response = ["ID.IM-04", "RS.MA-02", "RS.MA-03", "RS.MI-01", "RS.CO-02", "RS.AN-03"]
+vendor-management = ["GV.SC-04", "GV.SC-05", "GV.SC-06", "GV.SC-07", "GV.SC-10"]
+remote-access = ["PR.AA-03", "PR.IR-01", "PR.DS-02", "DE.CM-03"]
+business-continuity = ["PR.DS-11", "PR.IR-03", "RC.RP-01", "RC.RP-03"]
+security-awareness = ["PR.AT-01", "PR.AT-02"]
+
+[notes]
+access-control = "Use this policy to move Identity Management, Authentication and Access Control outcomes from your current profile toward your target profile, and record the implementation tier you are aiming for."
+incident-response = "CSF 2.0 splits incident work across Detect, Respond and Recover and adds Govern for roles and oversight. Map each playbook step to these functions when building your organizational profile."
+vendor-management = "CSF 2.0 introduced the Cybersecurity Supply Chain Risk Management category under Govern. This policy gives you a baseline for those outcomes; mature programs add software bill-of-materials and supplier tiering metrics."
+remote-access = "Remote access outcomes span Protect (identity, data security, infrastructure resilience) and Detect (continuous monitoring). Zero-trust architectures typically satisfy these with less reliance on network location."
+business-continuity = "Recover outcomes rely on the Protect outcomes for backups and resilience. Align recovery targets with what stakeholders depend on, as recorded under Organizational Context."
+security-awareness = "Awareness and Training outcomes apply to everyone, with role-specific training for privileged users, executives, developers and third parties."
